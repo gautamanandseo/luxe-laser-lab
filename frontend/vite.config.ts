@@ -37,7 +37,9 @@ export default defineConfig(({ mode }) => ({
           if (/three|@react-three/.test(id)) return "vendor-three";
           if (id.includes("@radix-ui")) return "vendor-ui";
           if (id.includes("lucide-react")) return "vendor-icons";
-          return "vendor";
+          // Let Rollup place shared dependencies with their consumers; a catch-all
+          // vendor chunk can create a cycle back into React before it initializes.
+          return undefined;
         },
       },
     },
