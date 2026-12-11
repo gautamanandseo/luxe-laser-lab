@@ -1,4 +1,5 @@
 import { useState, type ImgHTMLAttributes } from "react";
+import { resolvePublicAsset } from "@/lib/public-asset";
 
 interface BlogImageProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "alt"> {
   src?: string;
@@ -22,18 +23,11 @@ const categoryFallbacks: Record<string, string> = {
 
 const DEFAULT_FALLBACK = "/images/blog-fallback-skin.jpg";
 
-const resolvePublicAsset = (asset: string) => {
-  if (/^(?:https?:|data:|blob:)/i.test(asset)) return asset;
-  const base = import.meta.env.BASE_URL.endsWith("/")
-    ? import.meta.env.BASE_URL
-    : `${import.meta.env.BASE_URL}/`;
-  return `${base}${asset.replace(/^\/+/, "")}`;
-};
-
 const BlogImage = ({ src, alt, category, loading = "lazy", ...props }: BlogImageProps) => {
   const fallback = category ? categoryFallbacks[category] || DEFAULT_FALLBACK : DEFAULT_FALLBACK;
   const initialSrc = src && src.trim() !== "" ? src : fallback;
-  const [currentSrc, setCurrentSrc] = useState(initialSrc);
+  const [failedSrc, setFailedSrc] = useState<string>();
+  const currentSrc = failedSrc === initialSrc ? fallback : initialSrc;
 
   const { style, ...rest } = props;
   return (
@@ -45,7 +39,7 @@ const BlogImage = ({ src, alt, category, loading = "lazy", ...props }: BlogImage
       referrerPolicy="no-referrer"
       onError={() => {
         if (currentSrc !== fallback) {
-          setCurrentSrc(fallback);
+          setFailedSrc(initialSrc);
         }
       }}
       style={{ backgroundColor: "hsl(var(--secondary))", ...(style || {}) }}
