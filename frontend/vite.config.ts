@@ -16,6 +16,9 @@ export default defineConfig(({ mode }) => ({
     },
     allowedHosts: [
       "all",
+      ".lovable.app",
+      ".lovableproject.com",
+      ".lovableproject-dev.com",
       ".preview.emergentagent.com",
       ".preview.emergentcf.cloud"
     ],
