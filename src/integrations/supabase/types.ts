@@ -28,6 +28,7 @@ export type Database = {
           service: string | null
           source: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
