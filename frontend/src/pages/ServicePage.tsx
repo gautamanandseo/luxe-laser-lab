@@ -6,6 +6,14 @@ import { servicesData } from "@/data/serviceData";
 import { serviceSeoData } from "@/data/seoData";
 import usePageMeta from "@/hooks/use-page-meta";
 import { organizationSchema, buildReviewsGraph } from "@/lib/seo-schema";
+import { resolvePublicAsset } from "@/lib/public-asset";
+
+/** Absolute, deployment-correct image URL for structured data. */
+const absoluteImage = (src?: string) => {
+  if (!src) return undefined;
+  if (/^https?:/i.test(src)) return src;
+  return `https://empathylaserclinic.com/${src.replace(/^\/+/, "")}`;
+};
 import { testimonials } from "@/data/testimonialsData";
 import AuroraMesh from "@/components/effects/AuroraMesh";
 import Tilt3DCard from "@/components/effects/Tilt3DCard";
@@ -382,7 +390,7 @@ const ServicePage = ({ service }: ServicePageProps) => {
             name: pageTitle,
             description: pageDescription,
             isPartOf: { "@id": "https://empathylaserclinic.com/laser-treatments/#clinic" },
-            primaryImageOfPage: seo?.ogImage || heroImages[service] || data.heroImage,
+            primaryImageOfPage: absoluteImage(seo?.ogImage || heroImages[service] || data.heroImage),
             breadcrumb: { "@id": `${canonicalUrl}#breadcrumb` },
           },
         ],
@@ -399,9 +407,9 @@ const ServicePage = ({ service }: ServicePageProps) => {
 
   if (!data) return null;
 
-  const heroImg = heroImages[service] || data.heroImage;
-  const secondaryImg = serviceImages[service] || data.secondaryImage;
-  const processImg = heroImages[service] || data.processImage;
+  const heroImg = resolvePublicAsset(heroImages[service] || data.heroImage);
+  const secondaryImg = resolvePublicAsset(serviceImages[service] || data.secondaryImage);
+  const processImg = resolvePublicAsset(heroImages[service] || data.processImage);
 
   return (
     <div className="pt-20">
@@ -638,7 +646,7 @@ const ServicePage = ({ service }: ServicePageProps) => {
                 >
                   <div className="relative aspect-square overflow-hidden">
                     <img
-                      src={ba.image}
+                      src={resolvePublicAsset(ba.image)}
                       alt={`Before and after ${data.title} - ${ba.label}`}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
@@ -760,7 +768,7 @@ const ServicePage = ({ service }: ServicePageProps) => {
                   className={`rounded-xl overflow-hidden ${i === 0 ? 'col-span-2 aspect-video' : 'aspect-square'}`}
                 >
                   <img
-                    src={img}
+                    src={resolvePublicAsset(img)}
                     alt={`${data.title} gallery ${i + 1}`}
                     className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                   />

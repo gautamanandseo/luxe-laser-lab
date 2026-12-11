@@ -6,6 +6,7 @@ import { Phone, Mail, MapPin, Clock, Send, CheckCircle, MessageCircle, Calendar,
 import { Link } from "react-router-dom";
 import usePageMeta from "@/hooks/use-page-meta";
 import { buildGraph, buildBreadcrumbSchema, buildWebPageSchema, buildFAQSchema } from "@/lib/seo-schema";
+import { resolvePublicAsset } from "@/lib/public-asset";
 import AuroraMesh from "@/components/effects/AuroraMesh";
 import Tilt3DCard from "@/components/effects/Tilt3DCard";
 import GlowDivider from "@/components/effects/GlowDivider";
@@ -107,7 +108,7 @@ const ContactPage = () => {
       {/* Hero Section */}
       <section className="relative min-h-[55vh] flex items-center overflow-hidden scanlines">
         <div className="absolute inset-0">
-          <img src="https://images.unsplash.com/photo-1595871151608-bc7abd1caca3?w=1920&q=80" alt="Contact Empathy Laser Clinic" className="w-full h-full object-cover" />
+          <img src={resolvePublicAsset("/images/service/unsplash-1595871151608-bc7abd1caca3.webp")} alt="Contact Empathy Laser Clinic" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/85 to-background/60" />
         </div>
         <AuroraMesh intensity="subtle" className="z-[2]" />
